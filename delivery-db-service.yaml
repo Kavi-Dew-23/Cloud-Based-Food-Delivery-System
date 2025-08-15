@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: delivery-db-service
+spec:
+  selector:
+    app: delivery-db
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
+  type: ClusterIP
+
