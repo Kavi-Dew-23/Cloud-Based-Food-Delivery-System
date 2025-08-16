@@ -1,0 +1,42 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: food-delivery-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: localhost
+    http:
+      paths:
+      - path: /order/?(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: order-service
+            port:
+              number: 5000
+      - path: /restaurant/?(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: restaurant-service
+            port:
+              number: 5001
+      - path: /delivery/?(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: delivery-service
+            port:
+              number: 5002
+      - path: /user/?(.*)
+        pathType: Prefix
+        backend:
+          service:
+            name: user-service
+            port:
+              number: 5003
+
